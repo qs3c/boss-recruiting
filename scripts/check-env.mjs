@@ -64,7 +64,7 @@ async function checkChromePort() {
 const chrome = await checkChromePort();
 report('Chrome 调试端口', chrome.ok, chrome.detail);
 
-// 5. 话术模板就位
+// 5. 话术模板就位（templates/ 不存在时提示走 bootstrap；存在则逐文件检查）
 async function checkTemplate(file) {
   try {
     await access(path.join(SKILL_DIR, 'templates', file));
@@ -73,10 +73,16 @@ async function checkTemplate(file) {
     return false;
   }
 }
-for (const f of ['company.md', 'job.md', 'faq.md', 'greetings.md', 'messages.md']) {
-  const ok = await checkTemplate(f);
-  report(`模板 templates/${f}`, ok, ok ? '就位' : '缺失',
-    ok ? undefined : `补齐文件：~/.config/opencode/skills/boss-recruiting/templates/${f}`);
+const templatesDirReady = await checkTemplate('.bootstrap.json');
+if (!templatesDirReady) {
+  report('templates/ 初始化', false, '未初始化（首次使用，需 bootstrap 引导）',
+    'agent 会自动把 templates.example/ 复制为 templates/ 并引导填充；参考 SKILL.md「首次使用引导」');
+} else {
+  for (const f of ['company.md', 'job.md', 'faq.md', 'greetings.md', 'messages.md']) {
+    const ok = await checkTemplate(f);
+    report(`模板 templates/${f}`, ok, ok ? '就位' : '缺失',
+      ok ? undefined : `补齐文件：templates/${f}（可参考 templates.example/）`);
+  }
 }
 
 // 6. 深度检查：登录态（--full 时跑一次 boss list）

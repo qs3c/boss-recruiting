@@ -49,10 +49,22 @@ node scripts/quota.mjs               # 今日额度查询
 
 ```
 SKILL.md               # 规则文档：环境准备、bootstrap、风控铁律、评估标准、工作流
-templates/             # 话术模板（公司介绍/岗位信息/FAQ/打招呼/场景消息）
+templates.example/     # 占位模板（随仓库分发）
+templates/             # 本地实例（首次使用时从 example 复制，经 bootstrap 填充；gitignore 不入库）
 scripts/               # 安全执行层（自检/扫描/回复/打招呼/额度）
 logs/                  # 操作日志（gitignore，不入库）
 ```
+
+## 首次使用
+
+Clone 后直接在 opencode 里说「处理今天的候选人」即可，agent 会自动完成：
+
+1. 环境自检（缺 Node.js / boss-cli 会征得同意后代为安装）
+2. 从 `templates.example/` 复制模板并对话式引导填充（最小 4 问，约 1 分钟；也可选标准配置约 10 问）
+3. `boss login` 扫码登录
+4. 开始执行任务
+
+不需要事无巨细准备资料——提供关键信息和大致方向，AI 会起草完整模板，确认后写入。
 
 ## 风险提示
 

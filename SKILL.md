@@ -37,7 +37,9 @@ description: 使用 boss-cli 自动化 Boss直聘招聘流程，两条筛选路�
 
 ## 首次使用引导（bootstrap）
 
-**检测**：`templates/.bootstrap.json` 不存在（或 `completed` 不为 true）→ 视为首次使用。此时不要直接执行招聘操作，先走本节引导（除非用户只是问问题，没有要执行动作）。前置条件：环境自检已通过（见上节）。
+**检测**：`templates/` 目录不存在，或 `templates/.bootstrap.json` 不存在（或 `completed` 不为 true）→ 视为首次使用。此时不要直接执行招聘操作，先走本节引导（除非用户只是问问题，没有要执行动作）。前置条件：环境自检已通过（见上节）。
+
+**准备动作**：若 `templates/` 不存在，先把 `templates.example/`（仓库自带的占位模板）整目录复制为 `templates/`，再开始引导；`templates/` 是本地实例（含公司信息），已被 gitignore，不会入库。
 
 **引导开场白必须告知用户**：
 > 不用准备事无巨细的资料，只需要提供关键信息和大致方向，我会起草补齐完整模板，你确认后写入。也可以先只填最少内容马上开始用，之后再随时补充。
@@ -201,7 +203,8 @@ node ~/.config/opencode/skills/boss-recruiting/scripts/quota.mjs           # 查
 ## 目录结构
 
 ```
-templates/.bootstrap.json # 首次引导完成标记（不存在=未初始化，会触发 bootstrap 引导）
+templates/             # 本地实例（公司/岗位/话术，gitignore 不入库；首次使用从 templates.example/ 复制并经 bootstrap 填充）
+templates.example/     # 占位模板（随仓库分发，结构说明）
 templates/company.md    # 公司背景（对外口径，含待确认字段）
 templates/job.md        # 岗位信息唯一权威来源（换岗位只改这里）
 templates/faq.md        # 常见问题应答
@@ -214,5 +217,5 @@ scripts/scan-recommend.mjs # 路线B第一步：推荐列表扫描（只读，�
 scripts/reply.mjs       # 路线A终点：给指定候选人回复（chat 自动重试、send 熔断、限速）
 scripts/batch-greet.mjs # 路线B终点：批量打招呼（内置限速，默认 dry-run）
 scripts/quota.mjs       # 今日额度查询
-logs/                   # 操作日志
+logs/                   # 操作日志（gitignore，不入库）
 ```

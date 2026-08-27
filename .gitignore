@@ -1,2 +1,4 @@
 # 操作日志含真实候选人信息，不入库
 logs/
+# templates/ 是本地实例（公司/岗位/话术），仓库只带 templates.example/ 占位模板
+templates/
